@@ -25,7 +25,6 @@ CREATE TABLE IF NOT EXISTS `cardapio`.`usuarios` (
   `nome` VARCHAR(100) NOT NULL,
   `email` VARCHAR(100) NOT NULL,
   `senha` VARCHAR(255) NOT NULL,
-  `tipo` VARCHAR(20) NOT NULL,
   PRIMARY KEY (`id_usuarios`))
 ENGINE = InnoDB;
 

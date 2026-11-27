@@ -1,3 +1,6 @@
+<?php
+    require_once "sessao.php";
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,39 +9,22 @@
     <title>Document</title>
 </head>
 <body>
-    <form action="salvar_usuario.php" method="post">
-        
+    <form action="salvar_produto.php">
         Nome: <br>
-        <input type="text" name="nome"><br>
+        <input type="text" name="nome"> <br><br>
 
-        E-mail: <br>
-        <input type="text" name="email"><br>
+         Preço: <br>
+        <input type="text" name="preco"> <br><br>
 
-        Senha: <br>
-        <input type="text" name="senha"><br>
+         Descrição: <br>
+        <input type="text" name="descricao"> <br><br>
 
-        Tipo: <br>
-        <select name="tipo">
-            <?php
-            require_once "conexao.php";
+         Imagem: <br>
+        <input type="text" name="descricao"> <br><br>
 
-            $sql = "SELECT * FROM tb_trabalho";
+        
 
-            $comando = mysqli_prepare($conexao, $sql);
-            mysqli_stmt_execute($comando);
-            $trabalhos = mysqli_stmt_get_result($comando);
-
-            while ($trabalho = mysqli_fetch_array($trabalhos)) {
-                $trabalho_id = $trabalho['idtrabalho'];
-                $trabalho_nome = $trabalho['nome'];
-
-                echo "<option value='$trabalho_id'>$trabalho_nome</option>";
-            }
-            ?>
-        </select> <br><br>
-
-        <input type="submit" value="Avançar">
+        <input type="submit" value="Acrescentar">
     </form>
 </body>
-
 </html>

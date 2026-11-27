@@ -8,7 +8,7 @@
 </head>
 <body>
     <h1>Seja Bem-Vindos</h1>
-    <form action="verificar_login.php" method="post">
+    <form action="login.php" method="post">
         E-mail: <br>
         <input type="text" name="email"> <br>
         Senha: <br>
