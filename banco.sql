@@ -36,8 +36,8 @@ CREATE TABLE IF NOT EXISTS `cardapio`.`produto` (
   `idproduto` INT UNSIGNED NOT NULL AUTO_INCREMENT,
   `nome` VARCHAR(100) NOT NULL,
   `preco` DECIMAL(10,2) NOT NULL,
-  `descricao` VARCHAR(45) NOT NULL,
-  `imagem` VARCHAR(255) NULL,
+  `descricao` VARCHAR(300) NOT NULL,
+  `imagem` VARCHAR(300) NULL,
   PRIMARY KEY (`idproduto`))
 ENGINE = InnoDB;
 

@@ -19,24 +19,30 @@ if ($quantidade == 1) {
     $senha_banco = $usuarios['senha'];
 
     if (password_verify($senha, $senha_banco)) {
+
         session_start();
+
         $_SESSION['id_usuarios'] = $usuarios['id_usuarios'];
         $_SESSION['nome'] = $usuarios['nome'];
         $_SESSION['email'] = $usuarios['email'];
-        
-        if ($email == 'otavio.augusto@gmail.com'){
-           $_SESSION['admin'] = true;
-        
+
+        if ($email == 'otavio.augusto@gmail.com') {
+            if ($senha == '54321') {
+                $_SESSION['admin'] = true;
+            } else {
+                $_SESSION['admin'] = false;
+            }
         } else {
-        $_SESSION['admin'] = false;
-     }
+            $_SESSION['admin'] = false;
+        }
+
         header("Location: principal.php");
-    
+
     } else {
-    header("Location: index.php");
+        header("Location: index.php");
     }
-   }
-else {
+
+} else {
     header("Location: index.php");
 }
 

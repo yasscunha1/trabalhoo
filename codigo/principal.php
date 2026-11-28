@@ -8,8 +8,7 @@ if (!isset($_SESSION['id_usuarios'])) {
 }
 
 if ($_SESSION['admin'] == true) {
-    header("Location: cad_produto.php");
-    exit;
+
 }
 
 $sql = "SELECT * FROM produto";
@@ -37,10 +36,6 @@ $resultado = mysqli_query($conexao, $sql);
 
 <body>
 
-    <h2>Cardápio Digital</h2>
-
-    <p>Bem-vindo, <?php echo $_SESSION['nome']; ?></p>
-
     <?php
 
     // Verifica se é administrador
@@ -54,18 +49,28 @@ $resultado = mysqli_query($conexao, $sql);
         <a href="cad_produto.php">Cadastrar Produto</a>
         <br><br>
 
-        <a href="listar_produtos.php">Listar Produtos</a>
+        <a href="cardapio.php">Cardápio</a>
         <br><br>
 
-        <a href="pedidos.php">Ver Pedidos</a>
+        <a href="pedido.php">Ver Pedidos</a>
 
     <?php
+
 
     } else {
 
     ?>
+        <h2>Cardápio Digital</h2>
+
+        <p>Bem-vindo, <?php echo $_SESSION['nome']; ?></p>
 
         <h2>Nosso Cardápio</h2>
+
+        <iframe src="cardapio.php" 
+        width="100%" 
+        height="600px"
+        style="border: 1px solid black;">
+        </iframe>
 
         <p>Escolha sua comida favorita!</p>
 
@@ -93,12 +98,10 @@ $resultado = mysqli_query($conexao, $sql);
 
                 <form action="adicionar_carrinho.php" method="POST">
 
-                    <input type="hidden" name="produto_id"
+                    <input type="hidden" name="idproduto"
                         value="<?php echo $produto['id']; ?>">
 
-                    Quantidade:
-                    <input type="number" name="quantidade" value="1" min="1">
-
+                  
                     <br><br>
 
                     <input type="submit" value="Adicionar ao pedido">
@@ -116,8 +119,9 @@ $resultado = mysqli_query($conexao, $sql);
     ?>
 
     <br>
+    <br>
 
-    <a href="logout.php">Sair</a>
+    <a href="sair.php">Sair</a>
 
 </body>
 

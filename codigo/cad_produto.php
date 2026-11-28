@@ -1,6 +1,7 @@
 <?php
-    require_once "sessao.php";
+require_once "sessao.php";
 ?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,20 +10,18 @@
     <title>Document</title>
 </head>
 <body>
-    <form action="salvar_produto.php">
+    <form action="salvar_produto.php" method="post" enctype="multipart/form-data">
         Nome: <br>
         <input type="text" name="nome"> <br><br>
 
-         Preço: <br>
-        <input type="text" name="preco"> <br><br>
+        Preço: <br>
+        <input type="number" name="preco"> <br><br>
 
-         Descrição: <br>
+        Descrição: <br>
         <input type="text" name="descricao"> <br><br>
 
-         Imagem: <br>
-        <input type="text" name="descricao"> <br><br>
-
-        
+        Imagem: <br>
+        <input type="file" name="imagem"> <br><br>
 
         <input type="submit" value="Acrescentar">
     </form>
