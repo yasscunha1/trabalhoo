@@ -1,6 +1,5 @@
 
 <?php
-session_start();
 require_once "conexao.php";
 ?>
 
@@ -46,6 +45,8 @@ require_once "conexao.php";
                     <p>Preço: R$ <?php echo $produto['preco']; ?></p>
 
                     <p>Descrição: <?php echo $produto['descricao']; ?></p>
+
+                    <p>Quantidade: <?php echo $quantidade; ?></p>
 
                 </div>
 

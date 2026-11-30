@@ -51,7 +51,12 @@ session_start();
 
                 <form action="adicionar_carrinho.php" method="POST">
 
+                    <input type="hidden" name="idproduto"
+                     value="<?php echo $produto['idproduto']; ?>">
 
+                    <p>Quantidade:</p>
+
+                    <input type="number" name="quantidade">
                   
                     <br><br>
 
