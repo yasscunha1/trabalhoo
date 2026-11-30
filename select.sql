@@ -13,3 +13,10 @@ INSERT INTO produto (nome, descricao, preco, imagem) VALUES
 ('Batata Frita', 'Porção de batatas fritas', 15.00, 'batata.jpeg'),
 
 ('Pastel', 'Pastel recheado', 9.00, 'pastel.jpeg');
+
+INSERT INTO usuario (nome, email, senha) VALUES
+('Otavio', 'otavio.augusto@gmail.com', '54321'),
+('Joao', 'joao@gmail.com', '12345'),
+('Maria', 'maria@gmail.com', '12345'),
+('Pedro', 'pedro@gmail.com', '12345'),
+('Ana', 'ana@gmail.com', '12345');

@@ -11,12 +11,11 @@ $sql = "SELECT * FROM produto WHERE idproduto = '$idproduto'";
     $produtos = mysqli_stmt_get_result($comando);
 
     while ($produto = mysqli_fetch_array($produtos)) {
-         $produto_id = $produto['idproduto'];
+        $produto_id = $produto['idproduto'];
         $produto_nome = $produto['nome'];
 
 
-
-if (mysqli_num_rows($resultado) > 0) {
+if (mysqli_num_rows($produtos) > 0) {
 
     if (!isset($_SESSION['carrinho'])) {
         $_SESSION['carrinho'] = array();
@@ -31,5 +30,5 @@ if (mysqli_num_rows($resultado) > 0) {
 }
 
 header("Location: carrinho.php");
-exit;
+
 ?>

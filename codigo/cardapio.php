@@ -48,9 +48,6 @@ session_start();
                 <img src="../imagem_produto/<?php echo $produto['imagem']; ?>" width="150">
                 </div>
 
-                <input type="hidden" name="idproduto"
-                value="<?php echo $produto['id']; ?>">
-
 
                 <form action="adicionar_carrinho.php" method="POST">
 
