@@ -49,79 +49,16 @@ $resultado = mysqli_query($conexao, $sql);
         <a href="cad_produto.php">Cadastrar Produto</a>
         <br><br>
 
-        <a href="cardapio.php">Cardápio</a>
-        <br><br>
 
         <a href="pedido.php">Ver Pedidos</a>
 
-    <?php
-
-
-    } else {
-
-    ?>
-        <h2>Cardápio Digital</h2>
-
-        <p>Bem-vindo, <?php echo $_SESSION['nome']; ?></p>
-
-        <h2>Nosso Cardápio</h2>
-
-        <iframe src="cardapio.php" 
-        width="100%" 
-        height="600px"
-        style="border: 1px solid black;">
-        </iframe>
-
-        <p>Escolha sua comida favorita!</p>
-
-        <a href="carrinho.php">Meu Carrinho</a>
-
-        <br><br>
-
-        <?php
-
-        $sql = "SELECT * FROM produto";
-
-        $produtos = mysqli_query($conexao, $sql);
-
-        while ($produto = mysqli_fetch_array($produtos)) {
-
-        ?>
-
-            <div>
-
-                <p>Nome: <?php echo $produto['nome']; ?></p>
-
-                <p>Descrição: <?php echo $produto['descricao']; ?></p>
-
-                <p>Preço: R$ <?php echo $produto['preco']; ?></p>
-
-                <form action="adicionar_carrinho.php" method="POST">
-
-                    <input type="hidden" name="idproduto"
-                        value="<?php echo $produto['id']; ?>">
-
-                  
-                    <br><br>
-
-                    <input type="submit" value="Adicionar ao pedido">
-
-                </form>
-
-            </div>
-
-        <?php
-        }
-        ?>
-
-    <?php
-    }
-    ?>
-
-    <br>
-    <br>
-
-    <a href="sair.php">Sair</a>
+    <?php } ?>
+       
+     <iframe src="cardapio.php"
+        width="100%"
+        height="900px">
+    </iframe>
+       
 
 </body>
 

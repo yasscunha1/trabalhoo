@@ -1,6 +1,6 @@
 
 <?php
-session_start();
+
 require_once "conexao.php";
 ?>
 
@@ -27,9 +27,15 @@ require_once "conexao.php";
             $idproduto = $_SESSION['carrinho'][$i];
 
             $sql = "SELECT * FROM produto WHERE id = '$idproduto'";
-            $resultado = mysqli_query($conexao, $sql);
+                $comando = mysqli_prepare($conexao, $sql);
+                mysqli_stmt_execute($comando);
+                $produtos = mysqli_stmt_get_result($comando);
 
-            while ($produto = mysqli_fetch_array($resultado)) {
+            while ($produto = mysqli_fetch_array($produtos)) {
+                $produto_id = $produto['idproduto'];
+                $produto_nome = $produto['nome'];
+
+            
 
     ?>
 
@@ -37,9 +43,9 @@ require_once "conexao.php";
 
                     <p>Nome: <?php echo $produto['nome']; ?></p>
 
-                    <p>Descrição: <?php echo $produto['descricao']; ?></p>
-
                     <p>Preço: R$ <?php echo $produto['preco']; ?></p>
+
+                    <p>Descrição: <?php echo $produto['descricao']; ?></p>
 
                 </div>
 
@@ -58,7 +64,7 @@ require_once "conexao.php";
 
     <br><br>
 
-    <a href="cardapio.php">Voltar ao cardápio</a>
+    <a href="principal.php">Voltar ao cardápio</a>
 
 </body>
 </html>

@@ -5,7 +5,16 @@ require_once "conexao.php";
 $idproduto = $_POST['idproduto'];
 
 $sql = "SELECT * FROM produto WHERE idproduto = '$idproduto'";
-$resultado = mysqli_query($conexao, $sql);
+
+    $comando = mysqli_prepare($conexao, $sql);
+    mysqli_stmt_execute($comando);
+    $produtos = mysqli_stmt_get_result($comando);
+
+    while ($produto = mysqli_fetch_array($produtos)) {
+         $produto_id = $produto['idproduto'];
+        $produto_nome = $produto['nome'];
+
+
 
 if (mysqli_num_rows($resultado) > 0) {
 
@@ -17,6 +26,7 @@ if (mysqli_num_rows($resultado) > 0) {
         $_SESSION['carrinho'][$idproduto]++;
     } else {
         $_SESSION['carrinho'][$idproduto] = 1;
+    }
     }
 }
 

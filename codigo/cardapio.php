@@ -1,3 +1,7 @@
+<?php
+session_start();
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,6 +11,10 @@
 </head>
 <body>
         <h2>Cardápio Digital</h2>
+
+        <p>Bem-vindo, <?php echo $_SESSION['nome']; ?></p>
+
+        <h2>Nosso Cardápio</h2>
 
         <p>Escolha sua comida favorita!</p>
 
@@ -18,9 +26,13 @@
         require_once "conexao.php";
         $sql = "SELECT * FROM produto";
 
-        $produtos = mysqli_query($conexao, $sql);
+            $comando = mysqli_prepare($conexao, $sql);
+            mysqli_stmt_execute($comando);
+            $produtos = mysqli_stmt_get_result($comando);
 
-        while ($produto = mysqli_fetch_array($produtos)) {
+            while ($produto = mysqli_fetch_array($produtos)) {
+                $produto_id = $produto['idproduto'];
+                $produto_nome = $produto['nome'];
 
         ?>
 
@@ -36,11 +48,12 @@
                 <img src="../imagem_produto/<?php echo $produto['imagem']; ?>" width="150">
                 </div>
 
+                <input type="hidden" name="idproduto"
+                value="<?php echo $produto['id']; ?>">
+
 
                 <form action="adicionar_carrinho.php" method="POST">
 
-                    <input type="hidden" name="idproduto"
-                        value="<?php echo $produto['id']; ?>">
 
                   
                     <br><br>
@@ -54,6 +67,8 @@
         <?php
         }
         ?>
+        <br><br>
+     <a href="sair.php">Sair</a>
 </body>
 </html>
 
