@@ -9,6 +9,7 @@ require_once "conexao.php";
 <head>
     <meta charset="UTF-8">
     <title>Meu Carrinho</title>
+    <link rel="stylesheet" href="estilo.css">
 </head>
 
 <body>
