@@ -8,7 +8,6 @@ if (!isset($_SESSION['id_usuarios'])) {
 }
 
 if ($_SESSION['admin'] == true) {
-
 }
 
 $sql = "SELECT * FROM produto";
@@ -49,16 +48,23 @@ $resultado = mysqli_query($conexao, $sql);
         <a href="cad_produto.php">Cadastrar Produto</a>
         <br><br>
 
+        <a href="editar_produto.php">Editar Produto</a>
+        <br><br>
 
-        <a href="pedido.php">Ver Pedidos</a>
+        <a href="lista_usuario.php">Lista Usuário</a>
+
+        <br><br>
+
+        <a href="lista_produto.php">Lista Produto</a>
+
 
     <?php } ?>
-       
-     <iframe src="cardapio.php"
+
+    <iframe src="cardapio.php"
         width="100%"
         height="900px">
     </iframe>
-       
+
 
 </body>
 
