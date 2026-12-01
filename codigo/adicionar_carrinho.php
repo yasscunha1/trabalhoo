@@ -4,30 +4,29 @@ require_once "conexao.php";
 
 $idproduto = $_POST['idproduto'];
 
-$sql = "SELECT * FROM produto WHERE idproduto = '$idproduto'";
+$sql = "SELECT * FROM produto WHERE idproduto = ?";
 
     $comando = mysqli_prepare($conexao, $sql);
+    mysqli_stmt_bind_param($comando, "i", $idproduto);  
     mysqli_stmt_execute($comando);
     $produtos = mysqli_stmt_get_result($comando);
 
-    while ($produto = mysqli_fetch_array($produtos)) {
-        $produto_id = $produto['idproduto'];
-        $produto_nome = $produto['nome'];
+    $produto = mysqli_fetch_array($produtos);
+       
+    if ($produto) {
 
 
-if (mysqli_num_rows($produtos) > 0) {
-
-    if (!isset($_SESSION['carrinho'])) {
+        if (!isset($_SESSION['carrinho'])) {
         $_SESSION['carrinho'] = array();
+        }
+
+        if (isset($_SESSION['carrinho'][$idproduto])) {
+        $_SESSION['carrinho'][$idproduto]++;
+        } else {
+        $_SESSION['carrinho'][$idproduto] = 1;
+        }
     }
 
-    if (isset($_SESSION['carrinho'][$idproduto])) {
-        $_SESSION['carrinho'][$idproduto]++;
-    } else {
-        $_SESSION['carrinho'][$idproduto] = 1;
-    }
-    }
-}
 
 header("Location: carrinho.php");
 

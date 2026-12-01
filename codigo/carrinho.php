@@ -1,5 +1,5 @@
-
 <?php
+session_start();
 require_once "conexao.php";
 ?>
 
@@ -20,23 +20,20 @@ require_once "conexao.php";
 
     if (isset($_SESSION['carrinho'])) {
 
-        $i = 0;
+        foreach ($_SESSION['carrinho'] as $idproduto => $quantidade) {
 
-        while ($i < count($_SESSION['carrinho'])) {
+            $sql = "SELECT * FROM produto WHERE idproduto = ?";
 
-            $idproduto = $_SESSION['carrinho'][$i];
+            $comando = mysqli_prepare($conexao, $sql);
+            mysqli_stmt_bind_param($comando, "i", $idproduto);
+            mysqli_stmt_execute($comando);
+            $produtos = mysqli_stmt_get_result($comando);
+           
 
-            $sql = "SELECT * FROM produto WHERE id = '$idproduto'";
-                $comando = mysqli_prepare($conexao, $sql);
-                mysqli_stmt_execute($comando);
-                $produtos = mysqli_stmt_get_result($comando);
+            $produto = mysqli_fetch_array($produtos);
 
-            while ($produto = mysqli_fetch_array($produtos)) {
-                $produto_id = $produto['idproduto'];
-                $produto_nome = $produto['nome'];
-
-            
-
+            if ($produto) {
+              
     ?>
 
                 <div>
@@ -54,7 +51,7 @@ require_once "conexao.php";
     <?php
             }
 
-            $i++;
+    
         }
 
     } else {
