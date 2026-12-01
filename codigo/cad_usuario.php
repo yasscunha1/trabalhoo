@@ -20,14 +20,7 @@
         Senha: <br>
         <input type="text" name="senha"><br>
 
-        <form>
-            <input type="checkbox" name="termos">
-            Aceito os termos de uso.
-
-            <br>
-
-            <input type="submit" value="Enviar">
-        </form>
+        <input type="submit" value="Cadastrar">
 
      
     </form>

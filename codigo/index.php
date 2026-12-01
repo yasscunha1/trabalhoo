@@ -21,7 +21,7 @@
     <br> <br>
     <a href="cad_usuario.php">Não tenho cadastro.</a>
     <br> <br>
-    <a href="editar_usuario.php">Editar Conta</a>
+    
 
 </body>
 

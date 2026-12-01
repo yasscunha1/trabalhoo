@@ -26,7 +26,7 @@ if ($quantidade == 1) {
         $_SESSION['nome'] = $usuarios['nome'];
         $_SESSION['email'] = $usuarios['email'];
 
-        if ($email == 'otavio.augusto@gmail.com') {
+        if ($email == 'otavio@gmail.com') {
             if ($senha == '54321') {
                 $_SESSION['admin'] = true;
             } else {
