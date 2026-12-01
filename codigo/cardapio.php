@@ -12,7 +12,7 @@ session_start();
 </head>
 <body>
 
-        <a href="pesquisar_produto.php">Pesquisar Produto</a>
+        <a href="pesquisar_produto.php">Pesquisar Produtos</a>
         <h2>Cardápio Digital</h2>
 
         <p>Bem-vindo, <?php echo $_SESSION['nome']; ?></p>

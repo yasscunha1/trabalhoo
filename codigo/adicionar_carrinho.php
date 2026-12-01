@@ -4,9 +4,10 @@ require_once "conexao.php";
 
 $idproduto = $_POST['idproduto'];
 
-$sql = "SELECT * FROM produto WHERE idproduto = '$idproduto'";
+$sql = "SELECT * FROM produto WHERE idproduto = ?";
 
     $comando = mysqli_prepare($conexao, $sql);
+    mysqli_stmt_bind_param($comando, "i", $idproduto);  
     mysqli_stmt_execute($comando);
     $produtos = mysqli_stmt_get_result($comando);
 
