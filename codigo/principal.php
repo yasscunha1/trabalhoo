@@ -4,7 +4,7 @@ require_once "conexao.php";
 
 if (!isset($_SESSION['id_usuarios'])) {
     header("Location: index.php");
-    exit;
+   
 }
 
 if ($_SESSION['admin'] == true) {
@@ -21,7 +21,7 @@ $resultado = mysqli_query($conexao, $sql);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cardápio Digital</title>
-<link rel="stylesheet" href="estilo.css">
+    <link rel="stylesheet" href="estilo.css">
     <style>
         div {
             border-style: solid;
@@ -46,9 +46,6 @@ $resultado = mysqli_query($conexao, $sql);
         <h2>Área do Administrador</h2>
 
         <a href="cad_produto.php">Cadastrar Produto</a>
-        <br><br>
-
-        <a href="editar_produto.php">Editar Produto</a>
         <br><br>
 
         <a href="lista_usuario.php">Lista Usuário</a>

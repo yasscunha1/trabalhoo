@@ -11,6 +11,8 @@ session_start();
     <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
+
+        <a href="pesquisar_produto.php">Pesquisar Produto</a>
         <h2>Cardápio Digital</h2>
 
         <p>Bem-vindo, <?php echo $_SESSION['nome']; ?></p>
@@ -36,6 +38,7 @@ session_start();
                 $produto_nome = $produto['nome'];
 
         ?>
+
 
             <div>
 
