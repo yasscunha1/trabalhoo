@@ -60,10 +60,20 @@ require_once "conexao.php";
 
     }
     ?>
+    <?php
+  if (isset($_SESSION['carrinho']) && !empty($_SESSION['carrinho'])) {
+?>
+
+    <form action="finalizar_pedido.php" method="POST">
+        <input type="submit" value="Finalizar pedido">
+    </form>
+
+<?php
+}
+?>
 
     <br><br>
 
-    <a href="principal.php">Voltar ao cardápio</a>
 
 </body>
 </html>

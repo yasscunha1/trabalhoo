@@ -7,8 +7,10 @@ services:
     volumes:
       - ./codigo/:/var/www/html/
     ports:
-      - 81:80
-  
+      - "81:80"
+    depends_on:
+      - db
+
   db:
     image: mariadb:10.5
     container_name: "mariadb-dw"
@@ -16,7 +18,7 @@ services:
     volumes:
       - ./banco.sql:/docker-entrypoint-initdb.d/banco.sql
     environment:
-      - MARIADB_USER=root
-      - MARIADB_ROOT_PASSWORD=123
+      MARIADB_ROOT_PASSWORD: "123"
+      MARIADB_DATABASE: "cardapio"
     ports:
-      - 3307:3306
+      - "3307:3306"

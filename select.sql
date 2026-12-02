@@ -14,9 +14,18 @@ INSERT INTO produto (nome, descricao, preco, imagem) VALUES
 
 ('Pastel', 'Pastel recheado', 9.00, 'pastel.jpeg');
 
-INSERT INTO usuario (nome, email, senha) VALUES
-('Otavio', 'otavio.augusto@gmail.com', '54321'),
+INSERT INTO usuarios (nome, email, senha) VALUES
+('Otavio', 'otavio@gmail.com', '54321'),
 ('Joao', 'joao@gmail.com', '12345'),
 ('Maria', 'maria@gmail.com', '12345'),
 ('Pedro', 'pedro@gmail.com', '12345'),
 ('Ana', 'ana@gmail.com', '12345');
+
+
+INSERT INTO pedido (valor_total, status, id_usuarios)
+VALUES
+(35.00, 'Pendente', 1),
+(52.50, 'Em preparo', 2),
+(25.00, 'Finalizado', 1),
+(70.00, 'Pendente', 3),
+(42.00, 'Finalizado', 2);

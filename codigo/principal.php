@@ -41,8 +41,8 @@ $resultado = mysqli_query($conexao, $sql);
 
     if ($_SESSION['admin'] == true) {
 
-    ?>
 
+      ?>
         <h2>Área do Administrador</h2>
 
         <a href="cad_produto.php">Cadastrar Produto</a>
@@ -61,7 +61,6 @@ $resultado = mysqli_query($conexao, $sql);
         width="100%"
         height="900px">
     </iframe>
-
 
 </body>
 
